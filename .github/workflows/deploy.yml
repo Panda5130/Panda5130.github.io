@@ -25,6 +25,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch latest Substack posts
         run: python3 scripts/fetch_substack.py
+      - name: Fetch the latest Deposit Beta Explorer
+        # Built in the Deposit-Beta repo. If it can't be fetched, the copy committed here is used.
+        run: |
+          curl -fsSL --retry 3 -o /tmp/explorer.html \
+            https://raw.githubusercontent.com/Panda5130/Deposit-Beta/main/web/deposit-beta-explorer.html \
+            && mv /tmp/explorer.html projects/deposit-beta/explorer/index.html \
+            || echo "Could not fetch the explorer; keeping the committed copy."
       - uses: actions/configure-pages@v5
       - uses: actions/jekyll-build-pages@v1
       - uses: actions/upload-pages-artifact@v3

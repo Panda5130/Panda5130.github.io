@@ -6,6 +6,7 @@ last_modified_at: 2026-11-12
 tags: [econometrics, interest-rate risk, python]
 featured: true
 repo: https://github.com/Panda5130/Deposit-Beta
+demo: /projects/deposit-beta/explorer/
 ---
 <!-- Charts and tables are generated from the Deposit-Beta repo outputs; edit the prose freely. -->
 
