@@ -19,6 +19,8 @@ Project images go in `assets/img/` and are referenced as `/assets/img/<file>`.
 
 `.github/workflows/deploy.yml` runs on every push to `master`, every Monday, and on demand from the Actions tab. It pulls your latest Substack posts (`scripts/fetch_substack.py`), builds the site with GitHub's own Jekyll action, and publishes it. In **Settings → Pages**, "Source" must be set to **GitHub Actions**.
 
+The same workflow copies in the Deposit Beta Explorer (`/projects/deposit-beta/explorer/`) from the Deposit-Beta repo, where it is built by `web/build_explorer.py`. Don't edit the copy here: the next deploy replaces it.
+
 ## Search engines
 
 Paste the Google Search Console verification code into `webmaster_verifications.google` in `_config.yml`, then submit `https://panda5130.github.io/sitemap.xml` in Search Console.
